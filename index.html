@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tollywood Cinema - Book Movie Tickets</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #ff4d4d;
+            --secondary: #2b2d42;
+            --accent: #00b4d8;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1595769816263-9b910be24d5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1779&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .movie-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .movie-poster {
+            height: 380px;
+            overflow: hidden;
+        }
+
+        .movie-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .movie-card:hover .movie-poster img {
+            transform: scale(1.1);
+        }
+
+        .movie-details {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .movie-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .showtimes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .time-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .time-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .booking-form {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>Tollywood Cinema</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Movies</a></li>
+                    <li><a href="#">Theaters</a></li>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Experience The Magic of Tollywood</h1>
+            <p>Book your tickets for the latest blockbusters in just a few clicks</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Now Showing</h2>
+        <div class="movies-grid">
+            <!-- Movie 1 -->
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="https://m.media-amazon.com/images/M/MV5BZmYzMWYzN2QtZmExNy00ZTk2LWExNDYtM2JjMjg2N2E1NmM0XkEyXkFqcGdeQXVyMTUzNTgzNzM0._V1_.jpg" alt="RRR">
+                </div>
+                <div class="movie-details">
+                    <h3 class="movie-title">RRR</h3>
+                    <div class="movie-info">
+                        <span>Action/Drama</span>
+                        <span>3h 7m</span>
+                    </div>
+                    <div class="showtimes">
+                        <button class="time-btn">09:00 AM</button>
+                        <button class="time-btn">12:30 PM</button>
+                        <button class="time-btn">04:00 PM</button>
+                        <button class="time-btn">08:00 PM</button>
+                    </div>
+                    <div class="price">₹250</div>
+                    <button class="btn">Book Tickets</button>
+                </div>
+            </div>
+
+            <!-- Movie 2 -->
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMDkxMmQ1MzItMzNiYi00MGVhLTg4ZWMtNDFkZi05M2U4LTg1MzU2MmI2OGM5XkEyXkFqcGdeQXVyMTUzNTgzNzM0._V1_FMjpg_UX1000_.jpg" alt="Pushpa: The Rise">
+                </div>
+                <div class="movie-details">
+                    <h3 class="movie-title">Pushpa: The Rise</h3>
+                    <div class="movie-info">
+                        <span>Action/Thriller</span>
+                        <span>2h 59m</span>
+                    </div>
+                    <div class="showtimes">
+                        <button class="time-btn">10:00 AM</button>
+                        <button class="time-btn">01:30 PM</button>
+                        <button class="time-btn">05:00 PM</button>
+                        <button class="time-btn">09:00 PM</button>
+                    </div>
+                    <div class="price">₹220</div>
+                    <button class="btn">Book Tickets</button>
+                </div>
+            </div>
+
+            <!-- Movie 3 -->
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="https://m.media-amazon.com/images/M/MV5BODc2NjIzOGYt-N2NkOC00-N2U5LWI5MTAt-ZGJjN2Rh-NzRl-ZjRlXkEyXkFqcGdeQXVy-MTM3NDQ0-NjQ1._V1_FMjpg_UX1000_.jpg" alt="Baahubali 2">
+                </div>
+                <div class="movie-details">
+                    <h3 class="movie-title">Baahubali 2: The Conclusion</h3>
+                    <div class="movie-info">
+                        <span>Action/Fantasy</span>
+                        <span>2h 47m</span>
+                    </div>
+                    <div class="showtimes">
+                        <button class="time-btn">11:00 AM</button>
+                        <button class="time-btn">02:30 PM</button>
+                        <button class="time-btn">06:00 PM</button>
+                        <button class="time-btn">10:00 PM</button>
+                    </div>
+                    <div class="price">₹280</div>
+                    <button class="btn">Book Tickets</button>
+                </div>
+            </div>
+
+            <!-- Movie 4 -->
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="https://m.media-amazon.com/images/M/MV5BNDli-N2YtZDct-MWEwOS00-NzRlLTg1-M2It-ZjI4MTMw-NjNm-N2E0XkEyXkFqcGdeQXVy-Nzgx-Mzc0-MjU@._V1_FMjpg_UX1000_.jpg" alt="Ala Vaikunthapurramuloo">
+                </div>
+                <div class="movie-details">
+                    <h3 class="movie-title">Ala Vaikunthapurramuloo</h3>
+                    <div class="movie-info">
+                        <span>Action/Comedy</span>
+                        <span>2h 42m</span>
+                    </div>
+                    <div class="showtimes">
+                        <button class="time-btn">09:30 AM</button>
+                        <button class="time-btn">01:00 PM</button>
+                        <button class="time-btn">04:30 PM</button>
+                        <button class="time-btn">08:30 PM</button>
+                    </div>
+                    <div class="price">₹200</div>
+                    <button class="btn">Book Tickets</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="container">
+        <h2 class="section-title">Book Your Tickets</h2>
+        <div class="booking-form">
+            <form id="ticket-booking">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="movie">Select Movie</label>
+                        <select id="movie" required>
+                            <option value="">Choose a movie</option>
+                            <option value="RRR">RRR</option>
+                            <option value="Pushpa">Pushpa: The Rise</option>
+                            <option value="Baahubali2">Baahubali 2: The Conclusion</option>
+                            <option value="AlaVaikunthapurramuloo">Ala Vaikunthapurramuloo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="theater">Select Theater</label>
+                        <select id="theater" required>
+                            <option value="">Choose a theater</option>
+                            <option value="PVR">PVR Cinemas</option>
+                            <option value="INOX">INOX</option>
+                            <option value="Cinepolis">Cinepolis</option>
+                            <option value="IMAX">IMAX</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Select Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Select Time</label>
+                        <select id="time" required>
+                            <option value="">Choose a time</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="12:30">12:30 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="20:00">08:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="seats">Number of Seats</label>
+                        <input type="number" id="seats" min="1" max="10" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Total Price</label>
+                        <input type="text" id="price" value="₹0" readonly>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Proceed to Payment</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Tollywood Cinema brings you the best of South Indian cinema with state-of-the-art facilities and comfortable viewing experiences.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Film Nagar, Hyderabad, India</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                <p><i class="fas fa-envelope"></i> info@tollywoodcinema.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <p>Stay connected with us on social media for updates and offers.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Tollywood Cinema. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Price calculation
+        document.addEventListener('DOMContentLoaded', function() {
+            const movieSelect = document.getElementById('movie');
+            const seatsInput = document.getElementById('seats');
+            const priceOutput = document.getElementById('price');
+            
+            // Movie prices
+            const moviePrices = {
+                'RRR': 250,
+                'Pushpa': 220,
+                'Baahubali2': 280,
+                'AlaVaikunthapurramuloo': 200
+            };
+            
+            // Calculate price function
+            function calculatePrice() {
+                const movie = movieSelect.value;
+                const seats = parseInt(seatsInput.value);
+                
+                if (movie && moviePrices[movie]) {
+                    const totalPrice = moviePrices[movie] * seats;
+                    priceOutput.value = `₹${totalPrice}`;
+                } else {
+                    priceOutput.value = '₹0';
+                }
+            }
+            
+            // Event listeners
+            movieSelect.addEventListener('change', calculatePrice);
+            seatsInput.addEventListener('input', calculatePrice);
+            
+            // Form submission
+            document.getElementById('ticket-booking').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Booking successful! Redirecting to payment page...');
+                // In a real application, this would redirect to a payment gateway
+            });
+            
+            // Showtime buttons
+            document.querySelectorAll('.time-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Please complete your booking in the form below.');
+                });
+            });
+            
+            // Book ticket buttons on movie cards
+            document.querySelectorAll('.movie-card .btn').forEach((button, index) => {
+                button.addEventListener('click', function() {
+                    const movies = ['RRR', 'Pushpa', 'Baahubali2', 'AlaVaikunthapurramuloo'];
+                    movieSelect.value = movies[index];
+                    calculatePrice();
+                    
+                    // Scroll to booking form
+                    document.getElementById('booking').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
